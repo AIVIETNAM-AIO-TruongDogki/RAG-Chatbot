@@ -4,7 +4,7 @@ from core.input_processing import PdfReader
 from core.chunking import chunk_text
 from core.embedding import embed
 from core.retrieval import retrieve
-
+from core.prompt import rag_answering
 
 class Chatbot():
     def __init__(self, path = "../data/"):
@@ -28,4 +28,9 @@ class Chatbot():
 
     def Asking(self, query):
         results = retrieve(self._collection, query)
+        return results
+    
+    def Rag_Answering(self, question):
+        context = self.Asking(question)
+        results = rag_answering(question, context)
         return results
