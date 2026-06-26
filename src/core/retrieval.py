@@ -11,4 +11,6 @@ def retrieve(collection, query, k=4):
     )
     # Retrieve the k top vector
 
-    return res["documents"]
+    documents = res["documents"][0]
+    return "\n\n".join(documents)
+    # add all vector -> one for clean
