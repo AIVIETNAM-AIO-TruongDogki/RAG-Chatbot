@@ -10,7 +10,7 @@ def chunk_text(text, size = 1000, overlap= 200):
         else:
             if cur:
                 chunks.append(cur.strip())
-            cur = (cur[-overlap] + p + "\n") if overlap else (p + "\n")
+            cur = (cur[-overlap:] + p + "\n") if overlap else (p + "\n")
     # cur + p whenever len(cur + p + 1) < size
     # if not then -> reach max size -> add to chunk
     # chunk add -> need a new cur = old cur[-overlap] + p (not lose the p when the size is full)

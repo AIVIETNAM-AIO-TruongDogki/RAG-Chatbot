@@ -17,5 +17,5 @@ def rag_answering(question, context, k = 4):
         messages=[{"role": "user",
                    "content" : PROMPT.format(context=context, question=question)}]
     )
-
+    # ollama will act as LLM chat with contex is PROMT + context(k vector related) + question
     return resp["message"]["content"]

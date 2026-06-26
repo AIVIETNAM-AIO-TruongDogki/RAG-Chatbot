@@ -1,4 +1,4 @@
-from core.embedding import embed
+from .embedding import embed
 
 def retrieve(collection, query, k=4):
     # find k paragraph in collection

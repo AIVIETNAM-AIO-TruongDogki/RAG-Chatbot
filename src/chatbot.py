@@ -1,19 +1,26 @@
 import chromadb
 
-from core.input_processing import PdfReader
-from core.chunking import chunk_text
-from core.embedding import embed
-from core.retrieval import retrieve
-from core.prompt import rag_answering
+from .core.input_processing import PdfReader
+from .core.chunking import chunk_text
+from .core.embedding import embed
+from .core.retrieval import retrieve
+from .core.prompt import rag_answering
+
 
 class Chatbot():
     def __init__(self, path = "../data/"):
         self._path = path
         self._reader = PdfReader()
-        self._client = chromadb.Client()
+        self._client = chromadb.PersistentClient(path="./chroma_db")
+        # Gurantee the VectorStore if app restart 
+        # It's mean store vector into disk -> only need 1 run time
         self._collection = self._client.get_or_create_collection("rag")
 
     def VectorInitiate(self):
+        if self._collection.count() > 0:
+            return
+        # Early stop
+
         self._reader.ReadFile()
         # Read data file
 
