@@ -4,7 +4,7 @@ from .core.input_processing import PdfReader
 from .core.chunking import chunk_text
 from .core.embedding import embed
 from .core.retrieval import retrieve
-from .core.prompt import rag_answering
+from .core.prompt import compress_context, rag_answering
 
 
 class Chatbot():
@@ -15,6 +15,7 @@ class Chatbot():
         # Gurantee the VectorStore if app restart 
         # It's mean store vector into disk -> only need 1 run time
         self._collection = self._client.get_or_create_collection("rag")
+        self._history = ""
 
     def VectorInitiate(self):
         if self._collection.count() > 0:
@@ -39,5 +40,14 @@ class Chatbot():
     
     def Rag_Answering(self, question):
         context = self.Asking(question)
-        results = rag_answering(question, context)
+        # Show the related context
+        context = compress_context(question, context)
+        # Make the context more value
+
+        if self._history:
+            results = rag_answering(question, context, self._history)
+        else:
+            results = rag_answering(question, context)
+
+        self._history = results
         return results
