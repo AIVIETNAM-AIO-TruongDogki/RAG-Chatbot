@@ -41,9 +41,9 @@ class Chatbot():
     def Rag_Answering(self, question):
         context = self.Asking(question)
         # Show the related context
-        context = compress_context(question, context)
+        # context = compress_context(question, context)
         # Make the context more value
-
+        # It's worked not as i expected ;/
         if self._history:
             results = rag_answering(question, context, self._history)
         else:
