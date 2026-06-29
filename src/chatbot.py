@@ -4,7 +4,7 @@ from .core.input_processing import PdfReader
 from .core.chunking import chunk_text
 from .core.embedding import embed
 from .core.retrieval import retrieve
-from .core.prompt import compress_context, rag_answering
+from .core.prompt import compress_context, rag_answering, refine_question
 
 
 LIMIT_HISTORY = 3
@@ -53,18 +53,23 @@ class Chatbot():
     def Asking(self, query):
         results = retrieve(self._collection, query)
         return results
-    
-    def Rag_Answering(self, question):
-        context = self.Asking(question)
-        # Show the related context
-        # context = compress_context(question, context)
-        # Make the context more value
-        # It's worked not as i expected ;/
 
+    def FormatHistory(self):
         history_text = ""
 
         for user_msg, assistant_msg in zip(self._history["User"], self._history["Assistant"]):
             history_text += f"User: {user_msg}\nAssistant: {assistant_msg}\n"
+        return history_text
+
+    def Rag_Answering(self, question):
+        history_text = self.FormatHistory()
+        refined_question = refine_question(question, history_text)
+        context = self.Asking(refined_question)
+        # Show the related context
+        # context = compress_context(refined_question, context)
+        # Make the context more value
+        # It's worked not as i expected ;/
+
         if self._history["User"]:
             results = rag_answering(question, context, history_text)
         else:
