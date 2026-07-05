@@ -75,7 +75,7 @@ def refine_question(question, history=None):
 
 def compress_context(question, context):
     # Before assign the context to LLM -> final result 
-    # Context need to be shorten by PROMPT COMPRESSIO
+    # Context need to be shorten by PROMPT COMPRESSION
     resp = ollama.chat(
         model=MODEL,
         messages=[{
