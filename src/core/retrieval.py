@@ -10,6 +10,7 @@ def retrieve(collection, query, k=4):
         n_results=k,
         include=["documents", "metadatas", "distances"]
     )
+    
     # Retrieve the k top vector
     documents = res["documents"][0]
     metadatas = res["metadatas"][0]
